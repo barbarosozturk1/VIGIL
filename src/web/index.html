@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIGIL 1.0 · Integrity overview</title>
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><i class="eye"></i>VIGIL<span class="tagline">File integrity monitor · v1.0</span></div>
+<div class="controls"><span class="status" id="status" role="status">Connecting</span>
+<button id="pause">Pause</button><button id="refresh" title="Refresh now" aria-label="Refresh now">↻</button></div>
+</div></header>
+<main class="wrap">
+<div class="row title"><div><h1>Integrity overview</h1><p class="muted" id="stamp">Reading local events…</p></div>
+<div class="range" aria-label="Time range">
+<button data-range="15" aria-pressed="false">15 min</button><button data-range="60" aria-pressed="false">1 hour</button>
+<button data-range="1440" aria-pressed="false">24 hours</button><button data-range="0" aria-pressed="true" id="all">All time</button>
+</div></div>
+<p id="watch" role="status" style="margin:0 0 16px">Checking monitor…</p><div id="notice" role="alert" hidden></div>
+<section class="stats">
+<div class="stat box"><div class="row"><span>Recorded events</span><span class="mark">≡</span></div><b id="total">—</b></div>
+<div class="stat box"><div class="row"><span>Hash mismatches</span><span class="mark">≠</span></div><b id="alerts">—</b></div>
+<div class="stat box"><div class="row"><span>Critical events</span><span class="mark red">!</span></div><b class="red" id="critical">—</b></div>
+<div class="stat box"><div class="row"><span>Verified checks</span><span class="mark green">✓</span></div><b class="green" id="verified">—</b></div>
+</section>
+
+<section id="behavior" class="box">
+  <div class="row">
+    <div><h2>Behavior alerts</h2><small id="window">Distinct paths · Last 10 s · All monitored folders</small></div>
+    <div class="flex"><button id="history" disabled>Alert history</button><button id="demo" disabled>Run demo</button></div>
+  </div>
+  <div id="meters"></div>
+  <div id="last" role="status">Waiting for monitor…</div>
+</section>
+<dialog id="cases" aria-labelledby="caseTitle">
+  <div class="row"><h2 id="caseTitle">Alert history</h2><button id="closeCases">Close</button></div>
+  <p id="caseNote"></p>
+  <div id="examples"></div>
+  <div id="outcome"></div>
+  <div id="evidence"></div>
+</dialog>
+<section class="charts">
+<div class="chartbox box">
+<div class="row"><h2>Event activity</h2><div class="key"><i class="dot green"></i>Other<i class="dot red"></i>Critical</div></div>
+<div class="graph"><canvas id="chart" role="img" aria-label="Event counts over time"></canvas><div id="tip" hidden></div></div>
+</div>
+<div class="chartbox box"><div class="row"><h2>Risk levels</h2><small>By event</small></div>
+<div class="breakdown"><div id="ring" class="ring"><div class="core"><b id="ringTotal">—</b><small>Events</small></div></div><div id="legend"></div></div>
+</div>
+</section>
+<section class="box">
+<div class="row toolbar"><h2>Event log</h2>
+<div class="filters"><input id="search" type="search" placeholder="Search file path" aria-label="Search file path">
+<select id="type" aria-label="Event type"><option value="">All events</option></select>
+<select id="risk" aria-label="Risk level"><option value="">All levels</option></select>
+<button id="clear" hidden>Reset</button></div></div>
+<div class="scroll"><table><thead><tr><th>Local time</th><th>File path</th><th>Event</th><th>Risk level</th><th>Score</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" hidden></p>
+<div class="row foot"><span id="count" class="muted"></span><div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<footer class="row"><span>VIGIL 1.0 · Local SQLite · Local time</span><span>One file action can produce several events. Scores indicate review priority.</span></footer>
+</main>
+<dialog id="detail"><div class="row"><h2>Event details</h2><button id="close">Close</button></div>
+<dl id="fields"></dl><p id="meaning"></p><button id="inspect">View file history</button></dialog>
+<script src="/dashboard.js"></script>
+</body></html>
